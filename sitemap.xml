@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace YOUR-DOMAIN before publishing -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/fleet/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/book/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/about/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/services/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/how-it-works/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/faq/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/contact/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/privacy-policy/</loc></url>
+  <url><loc>https://www.YOUR-DOMAIN.co.ke/terms-and-conditions/</loc></url>
+</urlset>
