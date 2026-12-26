@@ -135,9 +135,9 @@
   var NAV = [
     ["home", "Home", url.home],
     ["fleet", "Our fleet", url.fleet],
+    ["how", "How it works", url.page("how-it-works")],
     ["about", "About us", url.page("about")],
     ["services", "Services", url.page("services")],
-    ["how", "How it works", url.page("how-it-works")],
     ["contact", "Contact", url.page("contact")]
   ];
 
