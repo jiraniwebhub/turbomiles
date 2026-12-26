@@ -6,9 +6,9 @@ window.SITE = {
   name: "Turbo Miles Cars",
 
   /* ----- Contact details (used on every page) ----- */
-  phoneDisplay: "0799 757 915",
-  phoneLink: "+254799757915",
-  whatsapp: "254799757915",           // digits only, with country code
+  phoneDisplay: "0742 861 626",
+  phoneLink: "+254742861626",
+  whatsapp: "254742861626",           // digits only, with country code
   email: "Turbomilescars@gmail.com",
 
   /* ----- PUBLISHING SWITCH -----
