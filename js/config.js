@@ -12,38 +12,35 @@ window.SITE = {
   email: "Turbomilescars@gmail.com",
 
   /* ----- PUBLISHING SWITCH -----
-     true  = shows gold "to confirm" notes and unconfirmed content (for you and the client).
-     false = hides all of it. SET TO false BEFORE THE SITE GOES LIVE. */
+     Keep true while unconfirmed content is being reviewed with the client. */
   draftMode: false,
 
   /* ----- Pricing -----
-     Fill in BOTH when the client confirms, e.g. currency: "KSh", period: "per day".
-     While either is empty, draft mode shows the figure marked "to be confirmed"
-     and the live site shows "Rate on enquiry", so nothing misleading is published. */
+     Currency is confirmed as KES. Add a period only when the client confirms it. */
   pricing: {
-    currency: "",
+    currency: "KES",
     period: ""
   },
 
   /* ----- Hero photograph -----
-     Put a wide photo of a real fleet car in images/brand/ and name it here,
-     e.g. "hero.jpg". Leave "" to show the drawn artwork. */
+     Use an approved fleet photo or clearly identified model-reference image.
+     Leave "" to show the drawn artwork. */
   heroImage: "hero.jpg",
-  heroImageAlt: "A luxury Range Rover from the Turbo Miles Cars fleet",
+  heroImageAlt: "Illustrative Range Rover image",
 
   /* ----- Legal pages -----
      Set to true only after the business has approved the Privacy Policy and Terms. */
-  legalReviewed: true,
+  legalReviewed: false,
 
   /* ----- Services -----
-     Set confirmed: true once the client says they offer it. */
+     Keep unconfirmed services hidden until the client verifies them. */
   services: [
-    { title: "Self-drive car hire", text: "Hire a vehicle and drive it yourself.", confirmed: true },
-    { title: "Chauffeur-driven hire", text: "Travel with a driver provided with the vehicle.", confirmed: true },
-    { title: "Airport transfers", text: "Transport to or from the airport.", confirmed: true },
-    { title: "Corporate transport", text: "Vehicles for business travel and company guests.", confirmed: true },
-    { title: "Wedding transport", text: "Cars for the couple, family and wedding party.", confirmed: true },
-    { title: "Special occasions", text: "Vehicles for events and celebrations.", confirmed: true },
-    { title: "Long-term vehicle hire", text: "Hire arrangements over an extended period.", confirmed: true }
+    { title: "Self-drive car hire", text: "Hire a vehicle and drive it yourself.", confirmed: false },
+    { title: "Chauffeur-driven hire", text: "Travel with a driver provided with the vehicle.", confirmed: false },
+    { title: "Airport transfers", text: "Transport to or from the airport.", confirmed: false },
+    { title: "Corporate transport", text: "Vehicles for business travel and company guests.", confirmed: false },
+    { title: "Wedding transport", text: "Cars for the couple, family and wedding party.", confirmed: false },
+    { title: "Special occasions", text: "Vehicles for events and celebrations.", confirmed: false },
+    { title: "Long-term vehicle hire", text: "Hire arrangements over an extended period.", confirmed: false }
   ]
 };

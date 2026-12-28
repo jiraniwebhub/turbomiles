@@ -41,10 +41,16 @@
     if (vehicle.price && currency && period) {
       return { main: currency + " " + amount, sub: period, confirmed: true };
     }
-    if (vehicle.price && SITE.draftMode) {
-      return { main: amount, sub: "currency and period to be confirmed", confirmed: false };
-    }
-    return { main: "Rate on enquiry", sub: "", confirmed: false };
+    return {
+      main: (currency ? currency + " " : "") + amount,
+      sub: "Hire price",
+      confirmed: false
+    };
+  }
+
+  function priceMessage(vehicle) {
+    var p = price(vehicle);
+    return p.main + (p.confirmed ? " (" + p.sub + ")" : " (rental period agreed before booking)");
   }
 
   /* ---------- Placeholder drawings (generic body shapes, not real models) ---------- */
@@ -86,24 +92,25 @@
     return svg;
   }
 
-  /* Photo if supplied, otherwise a clearly labelled placeholder. */
+  /* Model-reference photo if supplied, otherwise a neutral vehicle silhouette. */
   function media(vehicle, file, eager) {
     var box = el("div", { "class": "media" });
     function placeholder() {
       box.textContent = "";
       box.classList.add("media--empty");
       box.appendChild(silhouette(vehicle.shape));
-      box.appendChild(el("span", { "class": "media__note", text: "Photo of our " + vehicle.displayName + " coming soon" }));
+      box.appendChild(el("span", { "class": "media__note", text: "Vehicle illustration" }));
     }
     if (!file) { placeholder(); return box; }
     var img = el("img", {
       src: root + "images/vehicles/" + file,
-      alt: vehicle.displayName + " available from Turbo Miles Cars",
+      alt: "Illustrative " + vehicle.displayName + " vehicle image",
       width: "800", height: "600", decoding: "async",
       loading: eager ? "eager" : "lazy"
     });
     img.addEventListener("error", placeholder);
     box.appendChild(img);
+    box.appendChild(el("span", { "class": "media__label", text: "Illustrative image" }));
     return box;
   }
 
@@ -118,18 +125,24 @@
       el("div", { "class": "card__body" }, [
         el("h3", {}, [el("a", { href: url.vehicle(vehicle.slug), text: vehicle.displayName })]),
         el("p", { "class": "card__category", text: category ? category.name : "" }),
+        el("p", { "class": "card__body-type", text: vehicle.bodyType }),
+        el("p", { "class": "card__description", text: vehicle.description }),
         el("p", { "class": "price" + (p.confirmed ? "" : " price--pending") }, [
           el("strong", { text: p.main }), p.sub ? el("span", { text: p.sub }) : null
         ]),
         el("div", { "class": "card__actions" }, [
-          el("a", { href: url.book(vehicle.slug), "class": "btn btn--dark", text: "Enquire", "aria-label": "Enquire about the " + vehicle.displayName }),
+          el("a", { href: url.whatsapp("Hello Turbo Miles Cars, I would like to enquire about the " + vehicle.displayName +
+            ". Listed hire price: " + priceMessage(vehicle) + ". Please confirm the arrangements and availability."),
+            target: "_blank", rel: "noopener", "class": "btn btn--dark", text: "Enquire on WhatsApp",
+            "aria-label": "Enquire about the " + vehicle.displayName + " on WhatsApp" }),
           el("a", { href: url.vehicle(vehicle.slug), "class": "btn btn--line", text: "View details", "aria-label": "View details of the " + vehicle.displayName })
         ])
       ])
     ]);
   }
 
-  window.TMC = { url: url, el: el, price: price, media: media, silhouette: silhouette, vehicleCard: vehicleCard, root: root };
+  window.TMC = { url: url, el: el, price: price, priceMessage: priceMessage, media: media,
+    silhouette: silhouette, vehicleCard: vehicleCard, root: root };
 
   /* ---------- Header ---------- */
   var NAV = [
@@ -193,7 +206,7 @@
     mount.appendChild(el("div", { "class": "wrap footer__grid" }, [
       el("div", { "class": "footer__brand" }, [
         brand(),
-        el("p", { text: "Car hire in Kenya, arranged directly with you. Send an enquiry and our team confirms availability." })
+        el("p", { text: "Vehicle enquiries are handled directly with our team, who can confirm availability and arrangements." })
       ]),
       list("Explore", [["Our fleet", url.fleet], ["Services", url.page("services")], ["How it works", url.page("how-it-works")], ["About us", url.page("about")], ["FAQ", url.page("faq")]]),
       list("Contact", [["Call " + SITE.phoneDisplay, "tel:" + SITE.phoneLink], ["WhatsApp us", url.whatsapp("Hello Turbo Miles Cars, I would like to ask about hiring a vehicle.")], [SITE.email, "mailto:" + SITE.email], ["Contact page", url.page("contact")]])

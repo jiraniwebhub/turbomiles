@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace YOUR-DOMAIN before publishing
-Sitemap: https://www.YOUR-DOMAIN.co.ke/sitemap.xml
+# Add the Sitemap URL after the public domain is confirmed.

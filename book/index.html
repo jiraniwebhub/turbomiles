@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book an Enquiry | Turbo Miles Cars</title>
-  <meta name="description" content="Send Turbo Miles Cars a car-hire enquiry on WhatsApp with your vehicle, dates and locations.">
+  <title>Car Hire Enquiry in Kenya | Turbo Miles Cars</title>
+  <meta name="description" content="Prepare a car-hire enquiry in Kenya with your vehicle, dates and locations, then send it to Turbo Miles Cars on WhatsApp.">
   <meta name="theme-color" content="#1B2B26">
   <!-- Once the domain is known, add: <link rel="canonical" href="https://your-domain/book/"> -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Turbo Miles Cars">
-  <meta property="og:title" content="Book an Enquiry | Turbo Miles Cars">
-  <meta property="og:description" content="Send Turbo Miles Cars a car-hire enquiry on WhatsApp with your vehicle, dates and locations.">
+  <meta property="og:title" content="Car Hire Enquiry in Kenya | Turbo Miles Cars">
+  <meta property="og:description" content="Prepare a car-hire enquiry in Kenya with your vehicle, dates and locations, then send it to Turbo Miles Cars on WhatsApp.">
   <!-- og:image needs the full domain to work in link previews -->
   <meta property="og:image" content="../images/brand/og-cover.png">
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -33,6 +33,10 @@
     <div class="field "><label for="name">Full name</label><input id="name" name="fullName" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span class="error" id="name-error"></span></div>
     <div class="field "><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></div>
     <div class="field full"><label for="vehicle">Vehicle</label><select id="vehicle" name="vehicle" data-vehicles required aria-describedby="vehicle-error"><option value="">Choose a vehicle</option></select><span class="error" id="vehicle-error"></span></div>
+    <div class="price-summary full" id="booking-price" aria-live="polite" hidden>
+      <p><strong id="booking-price-name"></strong> — <span>Hire price</span></p>
+      <p class="price-summary__amount"><strong id="booking-price-amount"></strong><span id="booking-price-period"></span></p>
+    </div>
     <div class="field "><label for="pickup-date">Pickup date</label><input id="pickup-date" name="pickupDate" type="date" required aria-describedby="pickup-date-error"><span class="error" id="pickup-date-error"></span></div>
     <div class="field "><label for="return-date">Return date</label><input id="return-date" name="returnDate" type="date" required aria-describedby="return-date-error"><span class="error" id="return-date-error"></span></div>
     <div class="field "><label for="pickup-location">Pickup location</label><input id="pickup-location" name="pickupLocation" type="text" maxlength="100" required aria-describedby="pickup-location-error"><span class="error" id="pickup-location-error"></span></div>

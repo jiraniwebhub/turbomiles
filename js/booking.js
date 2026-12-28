@@ -38,6 +38,21 @@
     var value = params.get(name);
     if (/^\d{4}-\d{2}-\d{2}$/.test(value || "")) f[name].value = value;
   });
+  f.returnDate.min = f.pickupDate.value || today();
+
+  var priceSummary = document.getElementById("booking-price");
+  function updatePrice() {
+    var vehicle = findCar(f.vehicle.value);
+    if (!vehicle) { priceSummary.hidden = true; return; }
+    var p = T.price(vehicle);
+    document.getElementById("booking-price-name").textContent = vehicle.displayName;
+    document.getElementById("booking-price-amount").textContent = p.main;
+    document.getElementById("booking-price-period").textContent = p.confirmed
+      ? p.sub : "Rental period and final charges are agreed directly before booking.";
+    priceSummary.hidden = false;
+  }
+  f.vehicle.addEventListener("change", updatePrice);
+  updatePrice();
 
   /* Each rule returns an error message, or "" when the field is fine. */
   var rules = {
@@ -86,6 +101,7 @@
   }
 
   function buildMessage() {
+    var vehicle = findCar(f.vehicle.value);
     return [
       "Hello Turbo Miles Cars,",
       "",
@@ -93,7 +109,8 @@
       "",
       "Name: " + f.fullName.value.trim(),
       "Phone: " + f.phone.value.trim(),
-      "Vehicle: " + findCar(f.vehicle.value).displayName,
+      "Vehicle: " + vehicle.displayName,
+      "Hire price: " + T.priceMessage(vehicle),
       "Pickup date: " + readable(f.pickupDate.value),
       "Return date: " + readable(f.returnDate.value),
       "Pickup location: " + f.pickupLocation.value.trim(),

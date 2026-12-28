@@ -21,6 +21,7 @@
       art.textContent = "";
       art.classList.add("hero__art--photo");
       art.appendChild(el("img", { src: T.root + "images/brand/" + SITE.heroImage, alt: SITE.heroImageAlt, fetchpriority: "high" }));
+      art.appendChild(el("figcaption", { text: "Illustrative Range Rover image" }));
     } else {
       art.insertBefore(T.silhouette("offroad", "silhouette--hero"), art.firstChild);
     }
@@ -58,7 +59,7 @@
       var pc = SITE.pricing;
       note.textContent = pc.currency && pc.period
         ? "Rates are in " + pc.currency + ", " + pc.period + ". Availability and final arrangements are confirmed by our team."
-        : (SITE.draftMode ? "Figures are as supplied. Currency and pricing period are still to be confirmed." : "Ask us for the current rate for any vehicle.");
+        : "Hire prices are shown in KES. The rental period and any other applicable charges are agreed directly before booking.";
     }
   }
 
@@ -72,6 +73,18 @@
       if (group.children.length) select.appendChild(group);
     });
   });
+
+  var quickForm = document.querySelector(".slip");
+  if (quickForm) {
+    var quickPickup = quickForm.elements.pickupDate, quickReturn = quickForm.elements.returnDate;
+    var localToday = new Date();
+    localToday = new Date(localToday.getTime() - localToday.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    quickPickup.min = localToday;
+    quickReturn.min = localToday;
+    quickPickup.addEventListener("change", function () {
+      quickReturn.min = quickPickup.value || localToday;
+    });
+  }
 
   /* ---------- Fleet page ---------- */
   var grid = byId("fleet-grid");
@@ -134,9 +147,13 @@
       ]));
       return;
     }
-    document.title = v.displayName + " for hire | Turbo Miles Cars";
+    document.title = v.displayName + " for hire in Kenya | Turbo Miles Cars";
     var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = "Enquire about hiring the " + v.displayName + " from Turbo Miles Cars in Kenya.";
+    if (meta) meta.content = "Enquire about the " + v.displayName + " for hire in Kenya from Turbo Miles Cars. View its KES hire price and contact us about availability.";
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    var ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogTitle) ogTitle.content = document.title;
+    if (ogDescription) ogDescription.content = meta ? meta.content : document.title;
 
     var p = T.price(v);
     var main = el("div", { "class": "gallery__main" }, [T.media(v, v.images[0], true)]);
@@ -154,7 +171,7 @@
       gallery.appendChild(thumbs);
     }
 
-    var specs = Object.assign({}, v.year ? { "Year": v.year } : {}, v.specifications || {});
+    var specs = Object.assign({ "Body type": v.bodyType }, v.year ? { "Year": v.year } : {}, v.specifications || {});
     var specList = null;
     if (Object.keys(specs).length) {
       specList = el("dl", { "class": "specs" });
@@ -174,9 +191,11 @@
         el("p", { text: v.description }),
         specList,
         el("div", { "class": "btn-row" }, [
-          el("a", { "class": "btn btn--dark", href: T.url.book(v.slug), text: "Book an enquiry" }),
+          el("a", { "class": "btn btn--dark", href: T.url.book(v.slug), text: "Make a booking enquiry" }),
           el("a", { "class": "btn btn--line", target: "_blank", rel: "noopener",
-            href: T.url.whatsapp("Hello Turbo Miles Cars, is the " + v.displayName + " available?"), text: "Ask on WhatsApp" })
+            href: T.url.whatsapp("Hello Turbo Miles Cars, I would like to enquire about the " + v.displayName +
+              ". Listed hire price: " + T.priceMessage(v) + ". Please confirm the arrangements and availability."),
+            text: "Enquire on WhatsApp" })
         ]),
         el("p", { "class": "small", text: "An enquiry does not reserve the vehicle. Our team checks availability and confirms the arrangements with you." })
       ])
